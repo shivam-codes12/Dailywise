@@ -7,7 +7,10 @@ try {
     ['desktop', { width: 1440, height: 1100 }],
     ['mobile', { width: 360, height: 800 }],
   ]) {
-    const context = await browser.newContext({ viewport, baseURL: 'http://localhost:5173' });
+    const context = await browser.newContext({
+      viewport,
+      baseURL: process.env.BASE_URL || 'http://localhost:5173',
+    });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));

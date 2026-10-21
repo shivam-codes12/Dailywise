@@ -5,7 +5,7 @@ let failures = 0;
 try {
   const context = await browser.newContext({
     viewport: { width: 360, height: 800 },
-    baseURL: 'http://localhost:5173',
+    baseURL: process.env.BASE_URL || 'http://localhost:5173',
     reducedMotion: 'reduce',
   });
   const page = await context.newPage();
