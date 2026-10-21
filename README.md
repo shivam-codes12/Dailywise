@@ -6,7 +6,7 @@ Read a short everyday maths lesson, answer three questions, and earn one daily r
 
 ## Quick start
 
-Use Node.js 22.12 or newer and run these commands from the project root:
+Use Node.js 22 (22.12 or newer) and run these commands from the project root:
 
 ```sh
 git clone https://github.com/Shivam1tripathi/Dailywise.git
