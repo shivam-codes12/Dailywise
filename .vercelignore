@@ -1,0 +1,12 @@
+node_modules
+.git
+.data
+server/.data
+server/.env
+.env
+.env.*
+artifacts
+test-results
+playwright-report
+flow-director
+flow-director-0.1.0.zip

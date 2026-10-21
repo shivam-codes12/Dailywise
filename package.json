@@ -1,0 +1,37 @@
+{
+  "name": "dailywise",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "build": "npm run typecheck && npm run build --workspace client",
+    "typecheck": "npm run typecheck --workspaces && tsc --noEmit",
+    "preview": "npm run preview --workspace client",
+    "start": "npm run start --workspace server",
+    "seed": "npm run seed --workspace server",
+    "test": "npm run test --workspace server",
+    "test:watch": "npm run test:watch --workspace server",
+    "test:e2e": "playwright test",
+    "test:a11y": "node scripts/accessibility.mjs",
+    "test:production": "tsx scripts/production-smoke.ts",
+    "screenshots": "node scripts/screenshots.mjs",
+    "format": "prettier --write client server shared api scripts tests *.ts *.json README.md docs",
+    "format:check": "prettier --check client server shared api scripts tests *.ts *.json README.md docs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.18.12",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3"
+  }
+}
