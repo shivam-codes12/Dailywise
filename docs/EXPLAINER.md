@@ -18,4 +18,4 @@ Automated checks cover reward races, retries, scoring, guest isolation, date bou
 
 AI disclosure: Codex helped plan the app and generate implementation, styling, lesson drafts, tests, and documentation. Before submitting, I will review the generated work, check the lesson calculations, and describe the parts I changed or verified myself. The application does not use AI at runtime.
 
-Repository: [Shivam1tripathi/Dailywise](https://github.com/Shivam1tripathi/Dailywise). Add the final live URL after deployment. This written explainer can be included directly with the submission.
+Live app: [dailywise-pi.vercel.app](https://dailywise-pi.vercel.app). Repository: [Shivam1tripathi/Dailywise](https://github.com/Shivam1tripathi/Dailywise). This written explainer can be included directly with the submission.

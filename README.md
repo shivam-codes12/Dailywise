@@ -2,6 +2,8 @@
 
 A small daily learning app built with React, TypeScript, Tailwind CSS, Express, and MongoDB.
 
+**Live app:** [dailywise-pi.vercel.app](https://dailywise-pi.vercel.app)
+
 Read a short everyday maths lesson, answer three questions, and earn one daily reward. The app includes points, streaks, badges, saved drafts, and reward history. All points are demo points with no cash value.
 
 ## Quick start
@@ -126,6 +128,8 @@ You can also start one side with `npm run dev --workspace client` or `npm run de
 
 Browser checks require `npx playwright install chromium`. Start `npm run dev` in another terminal before E2E, accessibility, or screenshot commands. The production smoke check uses port 3002 and its own temporary MongoDB; it needs a completed build. API tests never use or delete your Atlas data.
 
+To run the browser, accessibility, or screenshot checks against a deployed site, set `BASE_URL` to its HTTPS origin. These checks create guest and completion records in the target app's database.
+
 ## Rewards and guest sessions
 
 - A completed lesson earns 10 demo points, even if an answer is wrong. The score provides feedback; the reward recognises participation.
@@ -150,7 +154,9 @@ Keep the Vercel project root at the **repository root**, not `client/`. The incl
 
 For another Node host, install dependencies, build, set the MongoDB variables and public `APP_ORIGIN`, then run `npm start`. The production server serves `client/dist` and the API from one origin. Local environment files, database storage, and generated test artifacts are ignored by Git and excluded from deployment.
 
-Vercel Hobby is for eligible personal, non-commercial projects. The live link still needs to be configured before submission. The public repository is [Shivam1tripathi/Dailywise](https://github.com/Shivam1tripathi/Dailywise).
+The deployed frontend and Express API share [dailywise-pi.vercel.app](https://dailywise-pi.vercel.app). The API runs in Mumbai (`bom1`), in the same region as Atlas, on Node.js 22. Production environment variables are configured in Vercel; the connection string is a server-only secret. Pushes to `main` trigger a production deployment through the connected GitHub repository.
+
+Vercel Hobby is for eligible personal, non-commercial projects. The public repository is [Shivam1tripathi/Dailywise](https://github.com/Shivam1tripathi/Dailywise).
 
 ## Submission documents
 

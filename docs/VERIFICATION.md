@@ -10,6 +10,7 @@ Checked locally on 21 October 2026 using Node.js 22.20.0 on Windows. Browser che
 | Calendar and API tests           | 27 passed                         | `npm test`: 9 calendar tests and 18 API integration tests.                                                                                                        |
 | Mobile and desktop browser flows | 4 passed                          | `npm run test:e2e`, Chromium at 360×800 and 1440×1000.                                                                                                            |
 | MongoDB Atlas persistence        | Passed                            | Fourteen seeded lessons, saved guest and completion, verified server score, one ten-point reward after a retry, and progress restored with only the guest cookie. |
+| Public Vercel deployment         | Passed                            | Frontend and API accessible without a Vercel login; all four mobile/desktop tests and six accessibility scans passed against the production origin.               |
 | Accessibility scans              | No violations found in six states | `npm run test:a11y`, axe WCAG 2 A/AA and WCAG 2.1 AA tags on Today, Progress, About, lesson intro, question, and Result.                                          |
 | Visual inspection                | Completed                         | Desktop and 360px screenshots of the five principal screen states; no horizontal overflow or page script errors in the screenshot walkthrough.                    |
 | Production flow                  | Passed                            | `npm run test:production` starts the actual production entrypoint with built assets and a separate MongoDB, completes a lesson, and reloads `/progress`.          |
@@ -43,7 +44,6 @@ Calendar tests cover IST midnight, month/year boundaries, leap days, duplicates,
 
 ## Remaining checks
 
-- No public Vercel deployment has been created or verified. The adapter and routing config are supplied; check API routes, session cookies, refreshed SPA links, and repeat completion on the deployed origin before submission.
 - A physical low-end Android phone and carrier data connection have not been tested. Browser simulation does not establish real-device performance.
 - Automated accessibility scans find only some issues; manual assistive-technology testing and the applicant's final code/content review remain outstanding.
 
@@ -64,3 +64,20 @@ A separate browser walkthrough queried Atlas directly to confirm the guest and c
 The sanitized result is saved in ignored `artifacts/atlas-verification.json`, with mobile screenshots in `artifacts/atlas-mobile-today.png` and `artifacts/atlas-mobile-progress.png`. Browser checks against the development server create test guest and completion records in its configured database; the API integration tests and production smoke check remain isolated.
 
 The public source repository is [Shivam1tripathi/Dailywise](https://github.com/Shivam1tripathi/Dailywise). Local credentials, MongoDB data, dependencies, screenshots, and test artifacts are excluded from Git. The unrelated Flow Director files are preserved in the sibling `Dailywise-extras` folder.
+
+## Public deployment
+
+The production app is [dailywise-pi.vercel.app](https://dailywise-pi.vercel.app). Vercel serves the built React frontend and the Express API from the same origin, with Node.js 22 and the API in Mumbai (`bom1`). Atlas reports its database region as AWS `AP_SOUTH_1`. The GitHub repository is connected to Vercel, and pushes to `main` deploy automatically. Production credentials are stored in Vercel environment variables, with the MongoDB URI marked secret.
+
+Verification on 21 October 2026 confirmed:
+
+- Anonymous requests to `/`, `/api/health`, `/progress`, and `/about` returned HTTP 200. The health endpoint returned JSON from the API.
+- All four browser tests passed against the production origin, including saved drafts, a lost submission response, retries, reward history, and refreshed page links.
+- Six production screen states passed the automated accessibility scans.
+- A separate mobile walkthrough confirmed the deployed guest and completion directly in Atlas, verified scoring against the stored answer key, and observed exactly one completion and ten points after a retry.
+- A fresh browser context with only the guest cookie restored the saved points, one-day streak, and first badge. Production cookies had Secure, HttpOnly, and SameSite=Lax enabled.
+- A mutation with an untrusted Origin returned HTTP 403. No page script errors or horizontal overflow occurred in the mobile walkthrough.
+
+The first live browser run exceeded the tests' original five-second readiness limit while requests were still loading. The API initially ran in the US while Atlas was in Mumbai. The deployment was changed to Mumbai, and browser assertions now allow fifteen seconds for network requests. All four tests passed after those changes.
+
+Set `BASE_URL=https://dailywise-pi.vercel.app` in the shell before running `npm run test:e2e`, `npm run test:a11y`, or `npm run screenshots` to target production. These checks create test guest and completion records. The sanitized direct-Atlas result is saved in ignored `artifacts/deployed-verification.json`, with mobile screenshots in `artifacts/deployed-mobile-today.png` and `artifacts/deployed-mobile-progress.png`.
